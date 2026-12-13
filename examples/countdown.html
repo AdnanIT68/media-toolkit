@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  html, body { margin: 0; height: 100%; background: #0b1030; overflow: hidden; }
+  canvas { display: block; width: 100%; height: 100%; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script>
+// mediakit calls render(t) once per frame; draw purely from t so output is deterministic.
+const canvas = document.getElementById("c");
+const ctx = canvas.getContext("2d");
+
+function render(t) {
+  const w = canvas.width = innerWidth, h = canvas.height = innerHeight;
+  const g = ctx.createLinearGradient(0, 0, 0, h);
+  g.addColorStop(0, "#1b2a6b");
+  g.addColorStop(1, "#06091c");
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, w, h);
+
+  const n = Math.max(0, 3 - Math.floor(t));
+  const frac = t % 1;
+  const r = Math.min(w, h) * 0.32;
+  ctx.lineWidth = r * 0.08;
+  ctx.strokeStyle = "#ffcc00";
+  ctx.beginPath();
+  ctx.arc(w / 2, h / 2, r, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * (1 - frac));
+  ctx.stroke();
+
+  ctx.fillStyle = "#fff";
+  ctx.font = `900 ${r * (1.1 - 0.2 * frac)}px "Segoe UI", Arial, sans-serif`;
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillText(n > 0 ? String(n) : "GO!", w / 2, h / 2);
+}
+</script>
+</body>
+</html>
